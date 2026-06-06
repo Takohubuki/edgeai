@@ -1,0 +1,37 @@
+[project]
+name = "edgeai"
+version = "0.1.0"
+description = "从 Python 进阶到 AI 端侧部署的学习项目 — 围绕实时目标检测主线"
+requires-python = ">=3.13"
+dependencies = [
+    "torch>=2.5",
+    "torchvision>=0.20",
+    "onnx>=1.17",
+    "onnxruntime>=1.19",
+    "numpy>=2.0",
+    "pillow>=11.0",
+    "matplotlib>=3.9",
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+    "jupyter>=1.1",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.8",
+    "mypy>=1.13",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = ["-v", "--tb=short"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
